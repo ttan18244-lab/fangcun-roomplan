@@ -2,6 +2,10 @@
 
 房间布局方案生成器：填尺寸 → 拖门窗 → 摆家具 → 出 4 页 A4 方案书。
 
+## 仓库地址
+
+https://github.com/ttan18244-lab/fangcun-roomplan
+
 ## 线上地址
 
 https://acn49t7jzn9w.doubao.link/app/app_17kf07m932d

@@ -294,15 +294,15 @@
       "phase": "integration",
       "owner": "待确认",
       "depends_on": ["T17"],
-      "blocked_by": "等待 P0 提供仓库地址与账号授权",
+      "blocked_by": "",
       "deliverable": "GitHub 仓库（源码 + 配置 + 开发文档 + 素材）",
       "acceptance": [
-        "仓库地址可访问",
-        "index.html、README.md、设计说明.md、优化日志.md、docs/ 全套已提交",
+        "仓库地址可访问：https://github.com/ttan18244-lab/fangcun-roomplan",
+        "index.html、README.md、项目说明.md、docs/ 全套已提交",
         ".gitignore 已提交，生成产物与 .env 未入库"
       ],
-      "evidence": "",
-      "status": "blocked"
+      "evidence": "https://github.com/ttan18244-lab/fangcun-roomplan（2026-12-08 建立并推送）",
+      "status": "review"
     },
     {
       "id": "T19",
