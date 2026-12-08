@@ -1,0 +1,340 @@
+{
+  "project": "方寸 RoomPlan",
+  "updated": "2026-12-08",
+  "schema_version": 2,
+  "source": "docs/optimization-log 序号 01-36（36 次发布）反推；release id 为证据锚点",
+  "states": ["pending", "in_progress", "review", "done", "blocked"],
+  "state_rule": "pending → in_progress → review → done；卡住则置 blocked 并写 blocked_by；不许跳级，done 必须有 evidence",
+  "fields": {
+    "id": "任务号 T01 递增，永不复用",
+    "title": "动词开头，一句话说清做什么",
+    "phase": "setup / vertical-slice / core / boundary / integration",
+    "owner": "负责人，只能是 P0–P4 或待确认",
+    "depends_on": "依赖的任务号数组",
+    "blocked_by": "卡在哪、需要谁解决",
+    "deliverable": "交付物落在哪个文件或目录",
+    "acceptance": "验收步骤，每条可执行、可观察，含失败情形",
+    "evidence": "证据位置，docs/evidence/<任务号>.md 或优化日志序号",
+    "status": "见 states 与 state_rule"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "确定产品形态与首版范围",
+      "phase": "setup",
+      "owner": "待确认",
+      "depends_on": [],
+      "blocked_by": "",
+      "deliverable": "docs/specs/spec.md 的「明确不做」一节",
+      "acceptance": [
+        "spec.md 中不做什么一节至少列出 5 项并写明原因",
+        "全员确认拍照识别、真实透视、SKU 价格、账号体系均在范围外"
+      ],
+      "evidence": "优化日志 序号 01-12 概述；docs/specs/spec.md",
+      "status": "done"
+    },
+    {
+      "id": "T02",
+      "title": "搭建单文件自包含 HTML 骨架与四页路由",
+      "phase": "setup",
+      "owner": "待确认",
+      "depends_on": ["T01"],
+      "blocked_by": "",
+      "deliverable": "index.html，hash 路由四页面",
+      "acceptance": [
+        "打开 index.html 可在建房/布局/方案/我的方案四页间切换",
+        "页面不引任何外部依赖，离线可打开"
+      ],
+      "evidence": "优化日志 序号 01-12 概述；线上四页面实测",
+      "status": "done"
+    },
+    {
+      "id": "T03",
+      "title": "实现建房页：填尺寸 + 拖门窗",
+      "phase": "vertical-slice",
+      "owner": "待确认",
+      "depends_on": ["T02"],
+      "blocked_by": "",
+      "deliverable": "index.html 建房页",
+      "acceptance": [
+        "选空间类型后五档尺寸预设可切换，俯视图面积数字随尺寸更新",
+        "点墙名可居中放门窗，俯视图拖动可微调位置",
+        "选中门窗按 Delete 可删除"
+      ],
+      "evidence": "线上建房页实测（面积 15.1㎡ · 4.2×3.6×2.8m）；优化日志 序号 01-12",
+      "status": "done"
+    },
+    {
+      "id": "T04",
+      "title": "实现等轴测渲染内核与家具拼装体系",
+      "phase": "vertical-slice",
+      "owner": "待确认",
+      "depends_on": ["T02"],
+      "blocked_by": "",
+      "deliverable": "isoFurn / mkUV / bUV / faceRect / faceLine",
+      "acceptance": [
+        "家具由参数生成而非图片贴图",
+        "同一家具在 n/e/s/w 四朝向均正确渲染",
+        "无镂空/悬空/穿模/残留方盒"
+      ],
+      "evidence": "优化日志 序号 01-12、17、19、24、25、30；docs/evidence/T04.md（待补）",
+      "status": "done"
+    },
+    {
+      "id": "T05",
+      "title": "实现家具库 20 件与分类清单",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T04"],
+      "blocked_by": "",
+      "deliverable": "家具库 + 方案书清单分组",
+      "acceptance": [
+        "20 件家具按床具/柜类/桌椅/沙发/其他分组",
+        "清单每件一行，含圈号、尺寸、位置「北墙·距西墙 2.20 m」格式"
+      ],
+      "evidence": "优化日志 序号 20（床头柜归柜类）、24、25；完整清单待从 index.html 导出",
+      "status": "done"
+    },
+    {
+      "id": "T06",
+      "title": "实现拖拽、旋转、删除与批量操作",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T03", "T04"],
+      "blocked_by": "",
+      "deliverable": "布局页交互",
+      "acceptance": [
+        "拖动家具改位置；双击/按 R 旋转 90°；按 Delete 删除",
+        "批量删除模式下点家具逐件删除，可撤销",
+        "手机端 375/390 宽下可双击旋转与批量删除"
+      ],
+      "evidence": "优化日志 序号 23、线上布局页实测",
+      "status": "done"
+    },
+    {
+      "id": "T07",
+      "title": "实现实时校验与加件失败提示",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T05"],
+      "blocked_by": "",
+      "deliverable": "越界/重叠校验 + 失败提示条",
+      "acceptance": [
+        "房间塞满时点加件弹「加件失败」提示条，不静默无响应",
+        "小房间椅子塞不下时撤书桌，不让椅子穿进桌下",
+        "五档尺寸逐套查无越界无重叠"
+      ],
+      "evidence": "优化日志 序号 18、30、35、36",
+      "status": "done"
+    },
+    {
+      "id": "T08",
+      "title": "定稿深度排序四道闸",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T04"],
+      "blocked_by": "",
+      "deliverable": "排序器算法（屏幕包围框 → 高度 → x/y 分离 → Kahn）",
+      "acceptance": [
+        "20 件×4 朝向 + 5 类预设×8 风格 = 120 次渲染",
+        "结果必须 runs=120 err=0 stuck=0",
+        "扶手垫不压椅背、餐边柜柜门不消失、沙发坐垫不糊到靠背",
+        "贴边（阈值 1e-4）不算重叠关系"
+      ],
+      "evidence": "优化日志 序号 28 + 详记 A；docs/evidence/T08.md（待补）",
+      "status": "done"
+    },
+    {
+      "id": "T09",
+      "title": "按参考图重搭家具细节",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T04"],
+      "blocked_by": "",
+      "deliverable": "椅子/桌子/床头柜/书柜/餐边柜/办公桌/衣柜几何",
+      "acceptance": [
+        "办公座椅含五星脚+脚轮+气柱+后仰靠背+腰托+头枕+扶手垫",
+        "餐边柜归柜类，台面有咖啡机/酒瓶/罐/杯",
+        "书柜右侧板在四朝向均可见",
+        "衣柜檐口只朝内侧出沿"
+      ],
+      "evidence": "优化日志 序号 17、19-22、25、29-32",
+      "status": "done"
+    },
+    {
+      "id": "T10",
+      "title": "修复小盆栽层次与台面器物位置",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T09"],
+      "blocked_by": "",
+      "deliverable": "POST 队列锁定盆身→盆沿→土→叶球",
+      "acceptance": [
+        "n/e/s/w 四朝向绿色都在盆上面，不被盆沿/土片盖住",
+        "土铺满盆口，盆沿只留 4mm 白边",
+        "120 次批量回归 err=0"
+      ],
+      "evidence": "优化日志 序号 33、34 + 详记 C",
+      "status": "done"
+    },
+    {
+      "id": "T11",
+      "title": "实现四页预设布局库与换布局",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T05", "T07"],
+      "blocked_by": "",
+      "deliverable": "按空间类型的预设布局 + 「换一套布局」入口",
+      "acceptance": [
+        "书房默认 8 件、儿童房 7 件、客厅 7 件，与参考图一致",
+        "living/kids 各 3 套，其余类型 2 套",
+        "换布局后五档尺寸无越界无重叠"
+      ],
+      "evidence": "优化日志 序号 35、36 + 详记 D",
+      "status": "done"
+    },
+    {
+      "id": "T12",
+      "title": "实现方案页：风格切换与双视图",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T04", "T05"],
+      "blocked_by": "",
+      "deliverable": "8 风格 × 体块图/插画图视图",
+      "acceptance": [
+        "切换风格后方案页四个区块同步更新",
+        "体块图与插画图两种视图均可渲染",
+        "风格文案由 AI 生成但不参与几何"
+      ],
+      "evidence": "优化日志 序号 01-12、线上方案页实测；风格名称待确认",
+      "status": "done"
+    },
+    {
+      "id": "T13",
+      "title": "实现 4 页 A4 方案书与打印/下载 PDF",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T12"],
+      "blocked_by": "",
+      "deliverable": "方案书版面 + 打印按钮 + 下载方案PDF 按钮",
+      "acceptance": [
+        "打印预览 4 页无截断",
+        "下载得到 raster PDF（截图拼版，因本机无头打印不出文件）",
+        "三个按钮顺序：保存到我的方案 / 打印方案书 / 下载方案PDF（蓝、最右）",
+        "三种屏宽下按钮不换行错位"
+      ],
+      "evidence": "优化日志 序号 13、16",
+      "status": "done"
+    },
+    {
+      "id": "T14",
+      "title": "实现保存到我的方案",
+      "phase": "core",
+      "owner": "待确认",
+      "depends_on": ["T02"],
+      "blocked_by": "",
+      "deliverable": "我的方案页",
+      "acceptance": [
+        "点保存到我的方案后，在「我的方案」页可回看该布局",
+        "刷新页面后仍可回看（持久化方式待确认）"
+      ],
+      "evidence": "线上我的方案页实测；持久化方案待确认",
+      "status": "review"
+    },
+    {
+      "id": "T15",
+      "title": "统一页面切换与家具出现动效",
+      "phase": "boundary",
+      "owner": "待确认",
+      "depends_on": ["T02"],
+      "blocked_by": "",
+      "deliverable": "缓动动效",
+      "acceptance": [
+        "桌面与手机各过一遍，动效不遮挡内容",
+        "覆盖层关闭后再开定位不飞左上角"
+      ],
+      "evidence": "优化日志 序号 14、15",
+      "status": "done"
+    },
+    {
+      "id": "T16",
+      "title": "建立 120 次批量回归与四朝向自查口径",
+      "phase": "integration",
+      "owner": "待确认",
+      "depends_on": ["T08", "T10", "T11"],
+      "blocked_by": "",
+      "deliverable": "自查清单 + 批量回归流程",
+      "acceptance": [
+        "8 风格 × 5 空间 × 3 尺寸 = 120 次，runs=120 err=0",
+        "单件改动另出 n/e/s/w 四格图",
+        "每项改动记录「改了什么/为什么/怎么自查/release id」四件事"
+      ],
+      "evidence": "优化日志 第六节自查与发布清单；序号 28-36 均标注 120 次批量",
+      "status": "done"
+    },
+    {
+      "id": "T17",
+      "title": "发布上线并记录 release id",
+      "phase": "integration",
+      "owner": "待确认",
+      "depends_on": ["T16"],
+      "blocked_by": "",
+      "deliverable": "线上地址 + 优化日志时间线",
+      "acceptance": [
+        "线上地址可访问且功能完整",
+        "当前 release id 为 7716676131029879828（序号 36，2026-12-08 05:27）",
+        "日志时间线按「改了什么/为什么/怎么自查/release id」四列追加"
+      ],
+      "evidence": "优化日志 序号 13-36 + 早期发布 ID 清单；线上实测",
+      "status": "done"
+    },
+    {
+      "id": "T18",
+      "title": "建 GitHub 仓库并归档全套资料",
+      "phase": "integration",
+      "owner": "待确认",
+      "depends_on": ["T17"],
+      "blocked_by": "等待 P0 提供仓库地址与账号授权",
+      "deliverable": "GitHub 仓库（源码 + 配置 + 开发文档 + 素材）",
+      "acceptance": [
+        "仓库地址可访问",
+        "index.html、README.md、设计说明.md、优化日志.md、docs/ 全套已提交",
+        ".gitignore 已提交，生成产物与 .env 未入库"
+      ],
+      "evidence": "",
+      "status": "blocked"
+    },
+    {
+      "id": "T19",
+      "title": "补齐组员个人独立设计报告",
+      "phase": "integration",
+      "owner": "待确认",
+      "depends_on": ["T18"],
+      "blocked_by": "等待每位组员提供个人分工、难点与心得",
+      "deliverable": "每人一份个人报告",
+      "acceptance": [
+        "每份含全局维度（背景/理论依据/系统架构/整体思路/成果）",
+        "每份含个人维度（本人模块/技术实现/难点/优化方案/心得）",
+        "团队成果与个人工作清晰区分"
+      ],
+      "evidence": "",
+      "status": "blocked"
+    },
+    {
+      "id": "T20",
+      "title": "准备第四周现场演示答辩材料",
+      "phase": "integration",
+      "owner": "待确认",
+      "depends_on": ["T17"],
+      "blocked_by": "",
+      "deliverable": "PPT + 演示脚本 + 架构图",
+      "acceptance": [
+        "完整展示系统架构、开发流程、核心功能、创新亮点",
+        "突出排序四道闸、120 次回归、单文件零依赖",
+        "把实时校验对应到课程理论的可校验、机理约束、人在回路"
+      ],
+      "evidence": "",
+      "status": "pending"
+    }
+  ]
+}
