@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方寸 RoomPlan · 功能说明册</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F7F5F0; --paper:#FFFFFF; --line:#E4DFD5; --line2:#D3CCBE;
+  --ink:#17181C; --ink2:#5C6168; --ink3:#96938C;
+  --tan:#B7A88B; --blue:#2F6BEA;
+  --serif:'Noto Serif SC','Songti SC','STSong',serif;
+  --sh:0 1px 2px rgba(24,22,18,.04),0 18px 40px rgba(24,22,18,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);line-height:1.75;letter-spacing:.01em;
+  font-family:'Noto Sans SC',-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  -webkit-font-smoothing:antialiased;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+.serif{font-family:var(--serif)}
+
+/* ---------- 封面 ---------- */
+.cover{padding:96px 0 72px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.cover .wrap{position:relative;z-index:2}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--ink3)}
+.cover h1{font-family:var(--serif);font-size:74px;font-weight:600;letter-spacing:.1em;line-height:1.15;margin:30px 0 0}
+.cover h2{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:.14em;color:#3F4249;margin:14px 0 0}
+.lead{max-width:620px;margin-top:36px;font-size:15px;color:var(--ink2);line-height:2.05}
+.cover-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:52px;font-size:11.5px;color:var(--ink3);letter-spacing:.06em}
+.cover-meta b{color:var(--ink);font-weight:500}
+.mark{position:absolute;right:-40px;top:80px;width:420px;height:420px;opacity:.5}
+@media (max-width:820px){.mark{display:none}}
+
+/* ---------- 侧栏目录 ---------- */
+.toc{display:flex;gap:10px;flex-wrap:wrap;padding:26px 0 4px;border-bottom:1px solid var(--line)}
+.toc a{font-size:11.5px;color:var(--ink2);letter-spacing:.04em;padding:5px 11px;border:1px solid var(--line);
+  border-radius:20px;background:#FBFAF6;text-decoration:none;transition:.16s}
+.toc a:hover{border-color:var(--line2);color:var(--ink);background:#fff}
+
+/* ---------- 章节 ---------- */
+section{padding:74px 0 10px}
+.sec-head{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:30px}
+.sec-no{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--tan);flex:none}
+.sec-head h2{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.06em}
+.sec-head em{font-style:normal;font-size:10.5px;letter-spacing:.24em;color:var(--ink3);margin-left:auto;text-transform:uppercase}
+h3{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.05em;margin:34px 0 12px}
+p{color:#3D4147;margin:10px 0}
+p.lead2{font-size:15.5px;color:#2B2E33;line-height:2}
+
+/* 数字条 */
+.band{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);overflow:hidden;margin:26px 0 6px}
+.band div{padding:18px 16px;border-right:1px solid var(--line)}
+.band div:last-child{border-right:none}
+.band b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.02em}
+.band span{font-size:11px;color:var(--ink3);letter-spacing:.08em}
+@media (max-width:820px){.band{grid-template-columns:repeat(3,1fr)}.band div:nth-child(3n){border-right:none}
+  .band div:nth-child(n+4){border-top:1px solid var(--line)}}
+
+/* 四步 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 8px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px 18px;box-shadow:var(--sh);position:relative}
+.step .n{font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:var(--tan)}
+.step h4{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.06em;margin:10px 0 8px}
+.step p{font-size:12.5px;color:var(--ink2);line-height:1.8;margin:0}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+
+/* 行式功能表 */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.row .k{font-size:13px;font-weight:500;color:var(--ink);letter-spacing:.04em}
+.row .v{font-size:13px;color:var(--ink2);line-height:1.95}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:4px}}
+/* 双栏图里再放行式表：一律改成上下两行，别把说明挤成一条竖缝 */
+.pair .row{grid-template-columns:1fr;gap:3px;padding:12px 2px}
+.pair .row .k{font-size:12.5px}
+.pair .row .v{font-size:12.5px;line-height:1.85}
+
+/* 图 */
+figure{margin:28px 0 34px}
+.fig-center{max-width:780px;margin:34px auto 12px}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.shot img{width:100%;display:block}
+figcaption{margin-top:11px;font-size:11.5px;color:var(--ink3);line-height:1.8;letter-spacing:.02em}
+figcaption b{color:var(--ink2);font-weight:500}
+
+/* 双栏图 */
+.pair{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.pair figure{margin:0}
+@media (max-width:820px){.pair{grid-template-columns:1fr}}
+
+/* 提示块 */
+.note{border-left:2px solid var(--tan);background:#FCFAF4;padding:14px 18px;border-radius:0 10px 10px 0;
+  font-size:12.5px;color:#54504A;line-height:1.9;margin:20px 0}
+.note b{color:var(--ink);font-weight:500}
+
+/* 速查表 */
+table.kb{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.kb th{text-align:left;font-weight:500;font-size:10px;letter-spacing:.16em;color:var(--ink3);
+  padding:9px 10px;border-bottom:1px solid var(--line)}
+table.kb td{padding:11px 10px;border-bottom:1px solid #EEEAE1;color:var(--ink2)}
+table.kb td:first-child{color:var(--ink);font-weight:500;width:190px}
+table.kb tr:hover td{background:#FBFAF5}
+kbd{font-family:inherit;font-size:11.5px;padding:2px 7px;border:1px solid var(--line2);border-bottom-width:2px;
+  border-radius:6px;background:#fff;color:var(--ink);letter-spacing:.04em}
+
+/* 边界 */
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.limit{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.limit b{display:block;font-size:12.5px;font-weight:500;margin-bottom:5px}
+.limit span{font-size:12px;color:var(--ink2);line-height:1.85}
+@media (max-width:760px){.limits{grid-template-columns:1fr}}
+
+/* 页脚 */
+footer{margin-top:84px;border-top:1px solid var(--line);padding:30px 0 60px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--ink3);letter-spacing:.06em}
+.foot b{color:var(--ink);font-weight:500}
+
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .cover h1{font-size:44px;letter-spacing:.06em}
+  .cover h2{font-size:18px}
+  section{padding:52px 0 6px}
+  .sec-head{flex-wrap:wrap;gap:10px}
+  .sec-head em{margin-left:0;width:100%}
+  .sec-head h2{font-size:24px}
+}
+@media print{
+  @page{size:A4 portrait;margin:16mm}
+  body{background:#fff;font-size:11pt}
+  .toc,.mark{display:none}
+  .cover{padding:10mm 0 8mm;border-bottom:1px solid #ddd}
+  .cover h1{font-size:40pt}
+  section{padding:8mm 0 2mm;break-inside:auto}
+  figure,table,.band,.steps,.note{break-inside:avoid}
+  .shot{box-shadow:none}
+  footer{margin-top:12mm}
+}
+/* ===== v2.2 视觉精修：纸张、装帧与版面细节 ===== */
+:root{
+  --bg:#F4F1EA; --paper:#FFFDF9; --line:#E2DCCF; --line2:#CEC4B3;
+  --ink:#17181C; --ink2:#5B6066; --ink3:#98938A;
+  --tan:#B39B73; --tan2:#D8C8AD;
+  --sh:0 1px 2px rgba(24,22,18,.035),0 22px 54px rgba(24,22,18,.075);
+  --sh-soft:0 1px 2px rgba(24,22,18,.03),0 10px 26px rgba(24,22,18,.045);
+}
+html{scroll-padding-top:24px}
+body{
+  background:
+    radial-gradient(900px 480px at 82% -6%,rgba(179,155,115,.12),transparent 68%),
+    linear-gradient(180deg,#F8F5EF 0%,#F4F1EA 42%,#F7F4EE 100%);
+  counter-reset:section figure limit;
+}
+::selection{background:#E7DCC8;color:var(--ink)}
+.wrap{max-width:1100px;padding:0 44px}
+
+/* 封面：细网格、黄铜线、纵向刊头 */
+.cover{
+  padding:104px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;
+  background:
+    radial-gradient(720px 430px at 78% 16%,rgba(179,155,115,.17),transparent 68%),
+    linear-gradient(135deg,#FCFAF5 0%,#F5F0E6 100%);
+}
+.cover:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,rgba(23,24,28,.022) 0 1px,transparent 1px 88px);
+  opacity:.75;
+}
+.cover:after{
+  content:"ROOMPLAN / USER GUIDE · 2026";position:absolute;right:44px;bottom:42px;
+  writing-mode:vertical-rl;font-size:8px;letter-spacing:.34em;color:rgba(91,96,102,.48);
+}
+.cover .wrap{position:relative;z-index:2}
+.kicker{font-size:10px;letter-spacing:.38em;color:var(--tan)}
+.cover h1{font-size:88px;letter-spacing:.12em;line-height:1.04;margin:30px 0 0;color:var(--ink)}
+.cover h2{font-size:21px;letter-spacing:.17em;color:#42464C;margin:22px 0 0;padding-top:16px;
+  border-top:1px solid rgba(179,155,115,.48);display:inline-block}
+.lead{max-width:650px;margin-top:30px;font-size:15.5px;color:var(--ink2);line-height:2.08}
+.cover-meta{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;max-width:940px;
+  margin-top:50px;padding-top:20px;border-top:1px solid rgba(206,196,179,.72);
+  font-size:10.8px;color:var(--ink3);letter-spacing:.05em;
+}
+.cover-meta span{display:flex;align-items:baseline;gap:8px;line-height:1.65}
+.cover-meta span:before{content:"";flex:none;width:4px;height:4px;border-radius:50%;background:var(--tan);transform:translateY(-2px)}
+.cover-meta b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.mark{right:-14px;top:78px;width:470px;height:470px;opacity:.34}
+
+/* 目录：像书前索引，而不是一排按钮 */
+.toc{display:flex;align-items:center;flex-wrap:wrap;gap:7px 20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.toc:before{content:"CONTENTS";flex:none;font-size:8px;letter-spacing:.3em;color:var(--tan);margin-right:6px}
+.toc a{position:relative;padding:3px 0;border:0;border-radius:0;background:none;font-size:11px;color:var(--ink2);letter-spacing:.035em}
+.toc a:after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--tan);transition:right .22s var(--ease,cubic-bezier(.22,.61,.36,1))}
+.toc a:hover{border:0;background:none;color:var(--ink)}
+.toc a:hover:after{right:0}
+
+/* 章节：圆章编号 + 大号幽灵章节号 + 细分隔线 */
+section{padding:84px 0 8px;position:relative;counter-increment:section}
+section + section{border-top:1px solid rgba(226,220,207,.62)}
+.sec-head{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:34px;position:relative}
+.sec-head:before{
+  content:counter(section,decimal-leading-zero);position:absolute;right:0;top:-58px;z-index:0;
+  font-family:var(--serif);font-size:100px;font-weight:600;line-height:1;letter-spacing:-.02em;
+  color:rgba(179,155,115,.09);pointer-events:none;
+}
+.sec-head > *{position:relative;z-index:1}
+.sec-no{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--line2);
+  border-radius:50%;background:rgba(255,253,249,.72);color:var(--ink);font-size:10.5px;letter-spacing:.08em}
+.sec-head h2{font-size:33px;letter-spacing:.065em}
+.sec-head em{font-size:9.5px;letter-spacing:.28em;color:var(--tan)}
+h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:38px 0 13px}
+h3:before{content:"";flex:none;width:15px;height:1px;background:var(--tan)}
+p{color:#3D4147;margin:11px 0}
+p.lead2{font-size:16px;color:#2B2E33;line-height:2.02}
+
+/* 数字条：墨色装订带 */
+.band{
+  border:1px solid #1C1D21;border-radius:18px;overflow:hidden;margin:30px 0 8px;
+  background:linear-gradient(140deg,#1A1B1F 0%,#2A2B2F 100%);color:#fff;
+  box-shadow:0 24px 52px rgba(23,24,28,.16);position:relative;
+}
+.band:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 200px at 10% 0%,rgba(255,255,255,.10),transparent 65%);pointer-events:none}
+.band div{position:relative;z-index:1;padding:22px 18px;border-right:1px solid rgba(255,255,255,.11)}
+.band div:last-child{border-right:none}
+.band b{font-size:30px;color:#fff;letter-spacing:.01em}
+.band span{font-size:10.3px;color:rgba(255,255,255,.58);letter-spacing:.08em}
+
+/* 四步卡：纸卡 + 顶部黄铜线 */
+.steps{gap:15px;margin:28px 0 10px}
+.step{padding:24px 20px 21px;border-radius:18px;background:linear-gradient(160deg,#fff 0%,#FCF8F1 100%);
+  box-shadow:var(--sh-soft);overflow:hidden;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.step:before{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;
+  background:linear-gradient(90deg,var(--tan),rgba(179,155,115,0))}
+.step:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(24,22,18,.08)}
+.step .n{font-size:9.5px;letter-spacing:.2em;color:var(--tan)}
+.step h4{font-size:20px;margin:12px 0 8px}
+.step p{font-size:12.3px;color:var(--ink2);line-height:1.82}
+
+/* 行式说明：悬停有纸面浮起感，左侧黄铜点 */
+.rows{border-top:1px solid var(--line)}
+.row{grid-template-columns:210px 1fr;gap:28px;padding:16px 6px;border-bottom:1px solid var(--line);
+  transition:background .18s var(--ease)}
+.row:hover{background:rgba(255,253,249,.62)}
+.row .k{position:relative;padding-left:13px;line-height:1.65}
+.row .k:before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--tan)}
+.row .v{font-size:13px;line-height:1.95}
+.pair .row{padding:12px 6px}
+.pair .row .k{padding-left:11px}
+
+/* 图片：装裱式内衬 + 图版编号 */
+figure{margin:32px 0 42px;counter-increment:figure}
+.shot{padding:8px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(150deg,#fff 0%,#F4EEE4 100%);box-shadow:0 20px 48px rgba(24,22,18,.08);overflow:hidden}
+.shot img{display:block;width:100%;border-radius:11px;background:#fff}
+figcaption{margin-top:13px;padding-left:14px;border-left:1px solid var(--tan2);
+  font-size:11.2px;color:var(--ink3);line-height:1.82;letter-spacing:.015em}
+figcaption:before{content:"FIG. " counter(figure,decimal-leading-zero);display:block;margin-bottom:3px;
+  font-size:8px;line-height:1;letter-spacing:.26em;color:var(--tan)}
+figcaption b{color:var(--ink2);font-weight:600}
+
+/* 提示块：薄黄铜边 + 暖纸底 */
+.note{border:1px solid #E8DDC9;border-left:2px solid var(--tan);border-radius:0 12px 12px 0;
+  background:linear-gradient(135deg,#FCF8EF 0%,#F8F2E6 100%);padding:16px 20px;
+  font-size:12.4px;color:#54504A;line-height:1.9;box-shadow:0 8px 20px rgba(24,22,18,.035)}
+.note b{color:var(--ink);font-weight:600}
+
+/* 速查表：表头纸色、细行线、页码色 */
+table.kb{font-size:12.5px;border-top:1px solid var(--line2);margin-top:10px}
+table.kb th{padding:11px 12px;background:#F3EEE4;border-bottom:1px solid var(--line2);
+  font-size:9px;letter-spacing:.18em;color:var(--ink3)}
+table.kb td{padding:12px;border-bottom:1px solid #EEEAE1;vertical-align:top}
+table.kb td:first-child{width:190px}
+table.kb td:last-child{color:var(--tan);font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
+table.kb tr:nth-child(even) td{background:#FCFAF6}
+table.kb tr:hover td{background:#F7F2E9}
+kbd{background:#fff;box-shadow:0 1px 0 rgba(24,22,18,.06)}
+
+/* 边界卡：编号水印 */
+.limits{gap:15px;margin-top:20px;counter-reset:limit}
+.limit{position:relative;overflow:hidden;padding:20px 20px 18px;border-radius:16px;
+  background:linear-gradient(160deg,#fff 0%,#FBF7EF 100%);box-shadow:var(--sh-soft);counter-increment:limit}
+.limit:before{content:counter(limit,decimal-leading-zero);position:absolute;right:14px;top:8px;
+  font-family:var(--serif);font-size:42px;line-height:1;color:rgba(179,155,115,.14);pointer-events:none}
+.limit b{font-size:12.5px;padding-right:28px}
+
+/* 页脚：书末版权页的轻收束 */
+footer{margin-top:96px;border-top:1px solid var(--line);padding:32px 0 62px;
+  background:linear-gradient(180deg,rgba(244,241,234,0),#EFE9DE)}
+.foot{font-size:10px;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+.foot b{font-family:var(--serif);font-size:13.5px;letter-spacing:.12em;color:var(--ink)}
+
+@media (max-width:820px){
+  .mark{display:none}
+  .cover:after{display:none}
+  .cover-meta{grid-template-columns:1fr 1fr}
+  .sec-head:before{font-size:78px;top:-44px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .cover{padding:72px 0 54px}
+  .cover h1{font-size:54px;letter-spacing:.07em}
+  .cover h2{font-size:16px;letter-spacing:.1em;padding-top:13px;margin-top:17px}
+  .lead{font-size:14.5px;line-height:1.98;margin-top:24px}
+  .cover-meta{grid-template-columns:1fr;gap:8px;margin-top:32px;padding-top:16px}
+  section{padding:58px 0 4px}
+  .sec-head{gap:11px;padding-bottom:13px;margin-bottom:24px;flex-wrap:wrap}
+  .sec-head:before{display:none}
+  .sec-no{width:32px;height:32px;font-size:9.5px}
+  .sec-head h2{font-size:24px}
+  .sec-head em{width:100%;margin-left:0;font-size:9px}
+  .toc{gap:6px 15px;padding:18px 0}
+  .toc:before{width:100%;margin:0 0 2px}
+  .band{grid-template-columns:repeat(3,1fr)}
+  .band div{padding:17px 12px}
+  .band b{font-size:24px}
+  .band span{font-size:9px}
+  .steps{gap:10px}
+  .step{padding:19px 16px 17px;border-radius:15px}
+  .step h4{font-size:18px}
+  .row{grid-template-columns:1fr;gap:4px;padding:14px 4px}
+  .row .k{padding-left:12px}
+  .row .v{font-size:12.5px}
+  .shot{padding:6px;border-radius:14px}
+  .shot img{border-radius:8px}
+  figcaption{font-size:10.8px;padding-left:11px}
+  .note{padding:14px 16px;font-size:12px}
+  table.kb{font-size:12px}
+  table.kb td:first-child{width:auto}
+  .limits{grid-template-columns:1fr}
+  .limit{padding:17px 17px 16px}
+  footer{margin-top:72px;padding:26px 0 46px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cover{background:#fff;padding:8mm 0 7mm;break-after:page}
+  .cover:before,.cover:after,.sec-head:before,.toc:before,.mark{display:none!important}
+  .toc{break-after:avoid}
+  section{break-before:page}
+  section:first-of-type{break-before:auto}
+  section{padding:6mm 0 2mm}
+  section + section{border-top:0}
+  .sec-head{break-after:avoid}
+  h3{break-after:avoid}
+  .row{break-inside:avoid;padding:9px 4px}
+  table.kb{break-inside:auto}
+  table.kb tr{break-inside:avoid}
+  .limit{break-inside:avoid}
+  p{line-height:1.8}
+  .row .v{line-height:1.82}
+  figure{margin:5mm 0 6mm}
+  .cover h1{font-size:38pt}
+  .cover-meta{grid-template-columns:repeat(3,1fr);margin-top:9mm;padding-top:4mm}
+  .sec-no{width:8mm;height:8mm;font-size:7pt}
+  .band,.step,.limit,.note{box-shadow:none}
+  .shot{padding:3px;border-radius:8px;box-shadow:none}
+  .shot img{border-radius:5px}
+  figcaption{font-size:8.5pt}
+  figcaption:before{font-size:6.5pt}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 封面 ===== -->
+<div class="cover">
+  <svg class="mark" viewBox="0 0 420 420" fill="none" stroke="#C9BFAC" stroke-width="1">
+    <rect x="60" y="40" width="300" height="340" rx="2"/>
+    <rect x="60" y="40" width="300" height="340" rx="2" transform="translate(14,14)" stroke-opacity=".35"/>
+    <path d="M60 150h300M210 40v340" stroke-opacity=".55"/>
+    <rect x="86" y="66" width="92" height="60" rx="1"/>
+    <rect x="86" y="182" width="60" height="120" rx="1"/>
+    <rect x="236" y="66" width="98" height="52" rx="1"/>
+    <circle cx="300" cy="270" r="26"/>
+    <path d="M60 330h300" stroke-dasharray="3 6"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">使用说明 · USER GUIDE</div>
+    <h1>方寸</h1>
+    <h2>RoomPlan · 房间布局方案生成器</h2>
+    <p class="lead">填房间尺寸 → 拖门窗 → 按真实家具尺寸自动布位 → 出一份能照着摆、照着买的方案：三维体块图、平面布置图、家具清单、风格定调、4 页方案书。</p>
+    <div class="cover-meta">
+      <span>版本 <b>v2.2</b></span>
+      <span>2026 年 12 月</span>
+      <span>21 件家具 · 54 种材质 · 80 张实景图</span>
+      <span>木色 / 布色各 3 档 · 多间连做 · .json 备份</span>
+      <span>手机布局四段式 · 外观抽屉 / 3D 预览 / 家具库 / 平面图</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="toc">
+    <a href="#s01">01 它能做什么</a>
+    <a href="#s02">02 四步上手</a>
+    <a href="#s03">03 建房</a>
+    <a href="#s04">04 摆家具</a>
+    <a href="#s05">05 材质与配色</a>
+    <a href="#s06">06 方案</a>
+    <a href="#s07">07 带走方案</a>
+    <a href="#s08">08 手机端</a>
+    <a href="#s09">09 操作速查</a>
+    <a href="#s10">10 边界与说明</a>
+  </nav>
+</div>
+
+<!-- ===== 01 ===== -->
+<section id="s01"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">01</span><h2>它能做什么</h2><em>What it does</em></div>
+
+  <p class="lead2">它不是「AI 效果图生成器」，是一台<b>装修方案图纸生成器</b>。给你的不是一张好看但对不上的图，而是一份能落地的东西：每件家具按真实尺寸落位，墙外四边尺寸链把占宽与净距拆开，通道、门扇、采光都当场校验，清单精确到「北墙 · 距西墙 2.20 m」。</p>
+
+  <div class="band">
+    <div><b>21</b><span>件标准家具</span></div>
+    <div><b>8</b><span>种风格</span></div>
+    <div><b>54</b><span>种地面/墙面材质</span></div>
+    <div><b>80</b><span>张实景概念图</span></div>
+    <div><b>6</b><span>项实时校验</span></div>
+    <div><b>4</b><span>页 A4 方案书</span></div>
+  </div>
+
+  <div class="rows" style="margin-top:26px">
+    <div class="row"><div class="k">尺寸是真的</div><div class="v">家具库里的 21 件都是实测尺寸（双人床 1.50×2.00 m、衣柜 1.80×0.60 m…），落位不靠目测；房间一改小，放不下的家具自动退让，不会硬塞。</div></div>
+    <div class="row"><div class="k">遮挡是按镜头算的</div><div class="v">三维图里每件家具体块都按「离镜头多远」排序再落笔，转到任何角度都不串面、不穿模；360° 转一圈，挡在眼前的近墙自动让开。</div></div>
+    <div class="row"><div class="k">光影也是算出来的</div><div class="v">体块图不再是一片平光：<b>每一扇窗都会独立成为光源</b>，多窗分别向房间出光，地面有各自的窗光斑，家具底部有接触阴影，朝光的面稍亮、背光的面稍暗；多窗叠在一起会自动折低，不会烧白。无窗房间只保留接触阴影，不会凭空发光。</div></div>
+    <div class="row"><div class="k">风格一眼选，配色还能调</div><div class="v">布局页的风格选择器不再是一排文字按钮，而是<b>当前房型的 8 张实景缩略卡</b>；家具另有木色 / 布色各 3 档，浅、标准、深可调。切风格时档位跟着保留，不会每次都跳回默认。风格属于「生成方案之前」的决定，进方案页后只读显示「风格已定」，不再提供切换。</div></div>
+    <div class="row"><div class="k">图纸可以带走</div><div class="v">平面布置图、家具清单、风格定调、设计说明、预算区间，连同 3D 图一起排进 4 页 A4；能直接打印，也能一键下载 PDF。方案本身还能导出成 <b>.json</b>，换电脑接着改。</div></div>
+    <div class="row"><div class="k">改起来很快，也退得回来</div><div class="v">拖一下就挪位、双击转 90°、批量删除还能撤销；换一套布局有 2–3 套预设可选，换风格只换配色与材质、不动布局。<b>任何一步都能全局撤销</b>（最多 60 步），拖错了松手就是一整步。</div></div>
+  </div>
+</div></section>
+
+<!-- ===== 02 ===== -->
+<section id="s02"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">02</span><h2>四步上手</h2><em>Three minutes</em></div>
+  <p>从打开到拿到方案书，正常只要三分钟。四步走完，随时可以回到前面任何一步再改。</p>
+
+  <div class="steps">
+    <div class="step"><div class="n">STEP 01</div><h4>建房</h4><p>填房间名、选房型，输入开间 / 进深 / 层高，或点一个尺寸预设。再加门、加窗。</p></div>
+    <div class="step"><div class="n">STEP 02</div><h4>摆家具</h4><p>系统先按规则排一版；不满意的拖一拖、转一转，或从左侧家具库再添一件。</p></div>
+    <div class="step"><div class="n">STEP 03</div><h4>看方案</h4><p>风格已在布局页定好；进方案页只切体块 / 实景 / 360° 三档视图，看平面图、清单与说明。</p></div>
+    <div class="step"><div class="n">STEP 04</div><h4>带走</h4><p>打印方案书、下载 PDF，或存进「我的方案」；要换电脑就再导出一份 .json 备份。</p></div>
+  </div>
+
+  <div class="note"><b>小提示：</b>顶部导航是三步进度条（01 建房 · 02 布局 · 03 方案，右侧是「我的方案」）。「生成方案」只放在布局页平面图下方——导航里没有这个按钮，第一次用不会被一步跳过摆家具。做完一间也不用刷新网页：方案页最下面有「设计下一间」。改了尺寸或家具，后面的方案会跟着重算。</div>
+</div></section>
+
+<!-- ===== 03 ===== -->
+<section id="s03"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">03</span><h2>建房</h2><em>Set the room</em></div>
+
+  <figure>
+    <div class="shot"><img src="assets/manual/m01-build.jpg" alt="建房页：左侧房间信息与门窗列表，右侧俯视图"></div>
+    <figcaption><b>建房页</b>　左侧填房间与门窗，右侧俯视图里拖门窗；页面底部是「开始布局」。</figcaption>
+  </figure>
+
+  <h3>房间</h3>
+  <div class="rows">
+    <div class="row"><div class="k">空间类型</div><div class="v">卧室 / 客厅 / 书房 / 儿童房 / 餐厅，五类各有默认摆位与配色倾向；类型只决定初始方案，后面全部可改。</div></div>
+    <div class="row"><div class="k">尺寸</div><div class="v">开间 X、进深 Y、层高，单位米。下面一排小胶囊是常用尺寸预设（3.2×2.8 到 5.4×4.2），点一下就填好。</div></div>
+    <div class="row"><div class="k">房间名</div><div class="v">会用在页头、方案书封面和文件名上，比如「主卧」「老人房」。</div></div>
+  </div>
+
+  <h3>门窗</h3>
+  <div class="rows">
+    <div class="row"><div class="k">放一扇门 / 窗</div><div class="v">点「+ 加一扇门」进入放置模式，再选北 / 东 / 南 / 西墙，门窗会居中落在该墙；也可以在俯视图里直接点墙上位置，目标墙会变蓝。</div></div>
+    <div class="row"><div class="k">换一面墙</div><div class="v">列表里点门窗右侧的墙名（西墙 / 北墙…），会在四面墙之间轮换，自动避开已有门窗，不会重叠。</div></div>
+    <div class="row"><div class="k">微调位置</div><div class="v">在俯视图里直接拖动门窗，带边界钳制，也不会和同墙的门窗叠在一起。</div></div>
+    <div class="row"><div class="k">门窗尺寸</div><div class="v">门宽按 <b>70 / 80 / 90 / 100 cm</b> 四档，窗宽按 <b>60 / 90 / 120 / 150 / 180 / 210 / 240 cm</b> 七档。点一下列表里的门窗行，下方会展开宽度档位；改宽时自动在同一面墙找不冲突的位置，放不下会提示换窄一档。门洞上沿到 2.05 m、窗洞上沿到 2.15 m，层高不够时自动收。</div></div>
+    <div class="row"><div class="k">删除</div><div class="v">选中后按 <kbd>Delete</kbd>，或点列表行尾的 ×。按 <kbd>Esc</kbd> 退出放置模式。</div></div>
+  </div>
+
+  <div class="note"><b>尺寸改了会怎样：</b>房间变小，放不下的家具会自动退出，并在提示条里说明原因；房间变大，它会按规则把该补的位置补上。已经手动拖过的家具，仍按你的位置留着。</div>
+</div></section>
+
+<!-- ===== 04 ===== -->
+<section id="s04"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">04</span><h2>摆家具</h2><em>Lay it out</em></div>
+
+  <figure>
+    <div class="shot"><img src="assets/manual/m02-layout.jpg" alt="布局页：左侧家具库、中间平面画布、右侧统计与校验；标题右侧风格卡，下方材质与配色条"></div>
+    <figcaption><b>布局页</b>　左侧家具库、中间可拖拽的平面图（墙外四边是尺寸链）、右侧实时统计与 6 项校验，最上面的小 3D 可以<b>直接拖动旋转</b>；桌面端标题右侧是 8 张当前房型实景缩略卡，标题下方整行是地板 / 墙面材质条与家具木色 / 布色档位；画布上方是撤销 / 删除 / 清空，平面图下方是换布局与生成方案。手机端把外观收成一条可点的摘要，下面依次是空间预览、添加家具和平面图（见第 08 章）。</figcaption>
+  </figure>
+
+  <h3>21 件家具，分五组</h3>
+  <div class="rows">
+    <div class="row"><div class="k">床具 3</div><div class="v">双人床 1.50×2.00 m、单人床 1.20×2.00 m、儿童床 1.00×1.90 m。</div></div>
+    <div class="row"><div class="k">柜类 7</div><div class="v">衣柜 1.80×0.60、小衣柜 1.20×0.55、电视柜 1.50×0.40、餐边柜 1.40×0.42、书柜 0.90×0.35、梳妆台 0.90×0.45、床头柜 0.45×0.40。</div></div>
+    <div class="row"><div class="k">桌椅 6</div><div class="v">书桌 1.20×0.60、办公座椅 0.59×0.70、餐桌 1.40×0.80、餐椅 0.42×0.42、梳妆凳 0.36×0.30、茶几 1.00×0.50。</div></div>
+    <div class="row"><div class="k">沙发 3</div><div class="v">双人 1.80×0.90、三人 2.20×0.90、单人 0.80×0.80。</div></div>
+    <div class="row"><div class="k">其他 2</div><div class="v">绿植 Ø0.40×1.15、地毯 1.60×1.00（不参与碰撞，可铺在家具下面）。</div></div>
+  </div>
+
+  <h3>怎么操作</h3>
+  <div class="rows">
+    <div class="row"><div class="k">添一件</div><div class="v">点家具库里的名字，它会在房间里按 10cm 网格自动找位置（床、柜优先贴墙，茶几、地毯优先居中）。真的放不下时会滑出一条提示，说清是「房间太小」还是「空地不够」，不会点了没反应。</div></div>
+    <div class="row"><div class="k">挪位置</div><div class="v">直接拖动；靠近墙面时保持你的朝向，不会自作主张转向。</div></div>
+    <div class="row"><div class="k">转方向</div><div class="v">双击家具 = 转 90°（手机上也用这个）；选中后按 <kbd>R</kbd> 同样转 90°，四次一定回到原样。转不下（房间塞不进转向后的尺寸）会说明要多大。</div></div>
+    <div class="row"><div class="k">删除</div><div class="v">选中后按 <kbd>Delete</kbd> / <kbd>Backspace</kbd>；或用「批量删除」，画布上每件都加红框和 ×，点哪件删哪件，删完可以「撤销」放回原位。</div></div>
+    <div class="row"><div class="k">换一套布局</div><div class="v">按当前房型的另一套预设重排：客厅、儿童房各有 3 套，书房 2 套，卧室 / 餐厅 2 套。「清空」则只留房间。</div></div>
+    <div class="row"><div class="k">尺寸链</div><div class="v">平面图墙外四边各有一条尺寸链：从墙头开始，把「家具占宽、净距、门洞 / 窗洞宽」一段段串到墙尾，四段相加就是房间尺寸；数字单位 cm，和左侧家具库一致。选中家具后，画布上再补它到四面墙 / 邻件的净距，拖动时实时更新。</div></div>
+    <div class="row"><div class="k">生成方案</div><div class="v">平面图下方的「生成方案 →」进入方案页；系统会重算一遍校验与文案。导航里不再放这个按钮，避免在建房页误触、跳过摆家具这一步。</div></div>
+  </div>
+
+  <h3>沿墙宽度：按产品档位换</h3>
+  <p>家具不再只有一个固定宽度。选中一件家具，画布上方会出现一条宽度条：只改<b>沿墙方向</b>的产品宽度，深度和高度保持标准；门板、抽屉、书脊、坐垫、枕头这些细节跟着实际宽度重算，不会把整件模型横向拉扁。</p>
+  <div class="rows">
+    <div class="row"><div class="k">可以换宽的</div><div class="v">双人床 1.50 / 1.80、单人床 1.20 / 1.35、儿童床 0.90 / 1.00 / 1.20；衣柜 1.20–2.00、小衣柜 0.90–1.20、电视柜 1.50–2.00、书柜 0.60–1.20；书桌 1.20–1.60、餐桌 1.20–1.80、茶几 0.80–1.20；双人沙发 1.50–2.00、三人沙发 2.00–2.40、单人沙发 0.70–0.90、床头柜 0.40–0.50。全部是离散档位，不能拖边自由缩放。</div></div>
+    <div class="row"><div class="k">不开放换宽的</div><div class="v">餐边柜、梳妆台、餐椅、办公座椅、梳妆凳、绿植、地毯保持标准尺寸。它们内部有大量固定坐标（台面器物、镜面、五星脚等），强行换宽会压坏细节，这轮先不暴露。</div></div>
+    <div class="row"><div class="k">换宽之后</div><div class="v">贴墙的家具仍贴原来那面墙；不贴墙的保持中心。2D 平面、3D 体块、碰撞、尺寸链、柜体延米、清单和 PDF 都按实际宽度重算；每次换宽进全局撤销，也会写进项目 <b>.json</b>。换布局时，同一件家具的已选宽度会尽量保留；新位置放不下这一档才退回标准宽。</div></div>
+    <div class="row"><div class="k">旧项目</div><div class="v">旧方案里的非标宽度不会静默丢掉：家具和门窗都会收进最近的产品档位，并在导入提示里说明收了几件；旋转过的家具会按旋转后的深度再校验一次，窄房间不会把横放的沙发推出墙外。</div></div>
+  </div>
+
+  <figure style="margin-top:24px">
+    <div class="shot"><img src="assets/manual/m11-dims.jpg" alt="平面图尺寸链特写：选中茶几后显示到邻件与墙面的净距"></div>
+    <figcaption><b>尺寸链特写</b>　蓝色是选中家具的局部净距（例：茶几左右 104 / 149 cm、到电视柜 198 cm）；墙外的灰色链是整面墙的分段尺寸。拖动家具时，这些数字会一起变。</figcaption>
+  </figure>
+
+  <h3>右侧面板：边摆边校</h3>
+  <div class="rows">
+    <div class="row"><div class="k">四个读数</div><div class="v">面积、家具件数、柜体延米、可通行面积，随拖动即时变。</div></div>
+    <div class="row"><div class="k">六项校验</div><div class="v">家具是否越界、家具之间是否重叠、门扇能否完全打开、室内动线是否连通、窗户是否被高柜挡光、储物量是否够。通过显示绿色勾；没过的不只报问题，还给出解法：<b>「定位」</b>直接选中问题家具，确定性局部移动可<b>「一键修正」</b>，执行前先试算并重跑全部检查，若会引发新问题就保留原方案，让你手动微调；修正也计入撤销。</div></div>
+    <div class="row"><div class="k">右侧小 3D</div><div class="v">面板最上面是一张 3D 体块缩略图，<b>按住左右拖动就能转</b>（不用滑条），转到哪个角度都按当前镜头重算遮挡与光影；双击画面回到正面。拖家具、换风格、换材质时，它会跟着实时重画。</div></div>
+  </div>
+</div></section>
+
+<!-- ===== 05 ===== -->
+<section id="s05"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">05</span><h2>材质与配色</h2><em>Materials & tones</em></div>
+
+  <figure>
+    <div class="shot"><img src="assets/manual/m03-materials.jpg" alt="桌面端地板与墙面材质条：上排地板、下排墙面，各带缩略贴图；下方是家具木色布色档位"></div>
+    <figcaption><b>材质条</b>　桌面端布局页标题下方两排胶囊：上排「地板」、下排「墙面」，每个都带一块真实缩略贴图；选中变暖米底 + 棕边。手机端在「调整」→「材质」页签里，两列网格选择。</figcaption>
+  </figure>
+
+  <p>共 <b>54 种程序化材质</b>：木地板 7、人字拼 2、木纹砖 4、大理石 5、水磨石与微水泥 10、乳胶漆 / 墙纸 / 墙板 / 格栅 26。每种风格自带 3 种地板 + 3 种墙面，另外三套「通用」谁都能选。</p>
+
+  <div class="rows">
+    <div class="row"><div class="k">选法</div><div class="v">在布局页顶部两排胶囊里点：上一排「地板」、下一排「墙面」，每格都带一块真实缩略贴图；选中的会变成暖米底 + 棕边，并记进方案（存盘、打印时都会带上名字）。</div></div>
+    <div class="row"><div class="k">跟风格走</div><div class="v">换风格时，地板与墙面整套重置成该风格的默认搭配——风格要能一眼看出来，靠的就是这层地面与墙体。想保留自己的选法，选完风格再点一次即可。</div></div>
+    <div class="row"><div class="k">2D / 3D 同一张</div><div class="v">平面图的铺贴和三维图里的地面用的是同一张贴图（仿射铺贴），不会出现「平面是浅木、立体是灰砖」。</div></div>
+  </div>
+
+  <h3>风格看实景缩略，家具调木色 / 布色</h3>
+  <p>布局页不再用文字按钮猜风格：<b>桌面端在标题右侧</b>，每个风格是一张<b>当前房型的实景缩略卡</b>，一眼能看到它在这个房型里大概是什么气氛。选中的卡片是墨色描边 + 右上角勾，下面仍保留风格名。<b>手机端收成「外观摘要条」</b>，点「调整」在底部抽屉的「风格」页签里选。<b>方案页不再放这排卡</b>——方案一旦生成，风格就定稿了，只在顶栏写「风格已定 · 北欧」。</p>
+
+  <figure>
+    <div class="shot"><img src="assets/manual/m13-style-tones.jpg" alt="布局页标题区：标题右侧 8 张风格实景缩略卡，下方是地板墙面材质条与家具木色布色档位"></div>
+    <figcaption><b>风格缩略卡 + 家具配色</b>　桌面端标题右侧是 8 张当前房型实景缩略；标题下方整行是地板 / 墙面材质，再下一排是家具木色 / 布色各 3 档；这三块各占独立一行，不挤在一起。手机端把这三块收进「调整」抽屉：风格在「风格」页签，材质在「材质」页签，木色 / 布色在「配色」页签。</figcaption>
+  </figure>
+
+  <div class="rows">
+    <div class="row"><div class="k">风格缩略卡</div><div class="v">8 种风格都用当前房型的「平视实景图」做缩略，换房型（卧室 / 客厅 / 餐厅 / 书房 / 儿童房）会自动换成对应房型的那一组；图片没加载出来时退回该风格的三色渐变，不会裂图。</div></div>
+    <div class="row"><div class="k">木色 3 档</div><div class="v">浅 / 标准 / 深。管衣柜、书柜、床架、桌腿、柜体这些木作；标准档就是原来的风格木色，不动默认观感。</div></div>
+    <div class="row"><div class="k">布色 3 档</div><div class="v">浅 / 标准 / 深。管床品、沙发、坐垫、椅面这些软装；同一个风格里，木色和布色各调各的，可以配出「深木 + 浅布」这类反差。</div></div>
+    <div class="row"><div class="k">切风格时</div><div class="v"><b>保留当前档位</b>，只换成新风格同一档的颜色；不会因为换风格又跳回默认。比如你原来是「深木 + 浅布」，换到奶油风仍是深木 + 浅布。</div></div>
+    <div class="row"><div class="k">会同步到哪里</div><div class="v">布局页平面图、右侧体块图、方案页体块图 / 平面图 / 风格定调、4 页方案书与 PDF 都读同一套配色；墙、地面、门窗框不会被家具档位误染。预生成的实景图固定不变。</div></div>
+  </div>
+
+  <div class="note"><b>说明：</b>缩略卡是「当前房型 × 当前风格」的示意图，不是你这套布局的精确复原；它只负责让你先看懂风格方向。真正核对尺寸、遮挡和配色落位，仍看平面图、体块图与清单。</div>
+</div></section>
+
+<!-- ===== 06 ===== -->
+<section id="s06"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">06</span><h2>方案</h2><em>The plan</em></div>
+
+  <p class="lead2">方案页是整站的「成品间」：同一份布局，风格已定稿，只看 3 档视图、核对清单与说明，最后一键带走。</p>
+
+  <h3>风格定稿，方案页只读</h3>
+  <p>北欧 / 现代简约 / 日式原木 / 奶油风 / 侘寂 / 中古 / 工业 / 极简黑白。风格在<b>布局页标题右侧</b>用 8 张实景缩略卡选定（手机端在「调整」→「风格」页签），换风格只换配色、材质与文案，<b>不动布局</b>。一旦「生成方案」，风格就随方案定稿：方案页顶栏只写「风格已定 · 北欧」，不再放切换卡——避免方案生成后又被改掉、和已经打印/保存的版本对不上。要换风格，回布局页改完再重新生成。</p>
+
+  <figure>
+    <div class="shot"><img src="assets/manual/m04-plan.jpg" alt="方案页：顶栏写着风格已定·北欧，右侧是体块 / 实景 / 360° 视图切换"></div>
+    <figcaption><b>方案页</b>　顶栏左侧是「风格已定 · 北欧」，右侧是体块 / 实景 / 360° 三档视图；下面是等轴测体块图。家具用干净的体块表达，方便读比例与通道，同时带窗光、接触阴影和朝光 / 背光明暗。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="shot"><img src="assets/manual/m12-light.jpg" alt="体块图光影细节：两扇窗各自出光，地面出现两块柔光斑"></div>
+    <figcaption><b>多窗柔光</b>　每一扇窗都会独立成为光源：两扇窗各自把光投到墙面和地面，形成两块柔边光斑；窗边有暖光，角落不会被压成死黑。多窗重合会自动折低，光斑不会烧成一片白。换房间、换窗墙、转到任意角度、运行中再加窗，都会按当前几何重算。</figcaption>
+  </figure>
+
+  <h3>三档视图：体块 / 实景 / 360°</h3>
+  <div class="rows">
+    <div class="row"><div class="k">体块图</div><div class="v">默认档。等轴测投影，四面墙按镜头选「谁在后」，门窗是真构件（门套、门扇、窗框、玻璃）；每一扇窗都是独立光源，地面有柔光斑、家具底部有接触阴影，转到任意角度光影跟着重算。</div></div>
+    <div class="row"><div class="k">实景图</div><div class="v">按「房型 + 风格 + 视角」取一张 AI 实景概念图：5 房型 × 8 风格 × 平视 / 45° 鸟瞰 = 80 张。窗光有光带、家具带长阴影，用来定气氛。</div></div>
+    <div class="row"><div class="k">360° 模型图</div><div class="v">整间房连续任意角度旋转：底部滑条 0–360°（带 0 / 90 / 180 / 270 / 360 刻度与角度读数）、左右各 15° 按钮，也可以直接拖画面。转到哪一面，挡在镜头前的近墙就让开。</div></div>
+  </div>
+
+  <div class="pair" style="margin-top:26px">
+    <figure>
+      <div class="shot"><img src="assets/manual/m05-photo.jpg" alt="实景图档：客厅北欧风格室内平视"></div>
+      <figcaption><b>实景图（室内平视）</b>　AI 概念图，按该房型的预设方案生成；图下标注风格、示例尺寸与「不是本方案的精确还原」。</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="assets/manual/m06-orbit.jpg" alt="360° 模型图：转到 60°，近墙让开"></div>
+      <figcaption><b>360°（60°）</b>　底部滑条与刻度盘，拖画面也能转；挡视线的近墙自动隐藏，方便看内部。</figcaption>
+    </figure>
+  </div>
+
+  <h3>平面图、清单与说明</h3>
+  <figure>
+    <div class="shot"><img src="assets/manual/m07-cards.jpg" alt="方案页下半部分：平面布置图、家具清单、风格定调、设计说明、预算"></div>
+    <figcaption><b>方案页下半部分</b>　平面布置图（家具上是与清单一一对应的圈号）、家具清单、风格定调（四色 + 当前地面 / 墙面 / 木色布色 + 关键词）、设计说明与参考预算。</figcaption>
+  </figure>
+
+  <div class="rows">
+    <div class="row"><div class="k">平面布置图</div><div class="v">按户型图画法：床有枕头和被子、沙发有靠背与坐垫、柜子有门缝和把手；每件家具左上角一个深色圈号，和清单行首编号对得上。</div></div>
+    <div class="row"><div class="k">家具清单</div><div class="v">一件一行，不再把同款合并成「N 件」。位置精确到「北墙 · 距西墙 2.20 m」——同一面墙摆三件也分得清是哪件。</div></div>
+    <div class="row"><div class="k">风格定调</div><div class="v">四个主色带中文色名，下面是地面 / 墙面 / 家具的材质说明与四个关键词；「家具」一行会同时显示当前木色与布色，换成深木或浅布都读得出来。</div></div>
+    <div class="row"><div class="k">设计说明</div><div class="v">按你这次的尺寸、风格与家具自动生成的一段话：说清动线、采光、材质取向；最后是参考预算区间（万元）。</div></div>
+  </div>
+
+  <div class="note"><b>关于实景图：</b>它是「同房型、同风格的实拍感概念图」，尺寸固定为示例房型，用来判断气氛与配色，<b>不是你这套布局的精确还原</b>。要精确对照，请用体块图、平面图与清单。</div>
+
+  <h3>做完这一间，接着做下一间</h3>
+  <figure>
+    <div class="shot"><img src="assets/manual/m14-next-room.jpg" alt="方案页最下方：这一间定下来了吗，未保存角标、我的方案与设计下一间（客厅）按钮"></div>
+    <figcaption><b>方案页底部</b>　保存状态角标（未保存 / 有改动未保存 / 已保存）+「我的方案」+「＋ 设计下一间」。下一间按房型自动推荐：卧室→客厅、客厅→餐厅、餐厅→书房、书房→儿童房、儿童房→卧室；进去后房型、尺寸、门窗都还能改。</figcaption>
+  </figure>
+
+  <div class="rows">
+    <div class="row"><div class="k">设计下一间</div><div class="v">一键开一间新房：清空家具与历史，换上新房型的示例尺寸与一扇门一扇窗，直接回建房页，不用刷新网页。当前这间没存过、或存过又改过，会先弹窗问：取消 / 不保存，直接开始 / 保存并开始。</div></div>
+    <div class="row"><div class="k">保存状态</div><div class="v">「未保存」= 这一版还没进过我的方案；「有改动未保存」= 存过，但之后又改了房间名、尺寸、门窗、家具或风格；「已保存」= 当前内容与存档一致。</div></div>
+    <div class="row"><div class="k">返回上一页</div><div class="v">进「我的方案」后，左上角会出现「返回建房 / 返回布局 / 返回方案」，点它回到刚才那一页，不刷新网页、也不重置当前方案。</div></div>
+  </div>
+
+  <div class="note"><b>为什么导航里没有「生成方案」：</b>建房页右上角原来有这个按钮，第一次用很容易误触，一步跳过摆家具、直接看到空方案。现在唯一入口是布局页平面图下方；家具还是 0 件时点导航「方案」，也会被送回布局页并提示先摆家具。</div>
+</div></section>
+
+<!-- ===== 07 ===== -->
+<section id="s07"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">07</span><h2>把方案带走</h2><em>Export</em></div>
+
+  <h3>方案书的三种出口</h3>
+  <p>方案页右上角三个按钮，按「要不要编辑」分：</p>
+
+  <div class="rows">
+    <div class="row"><div class="k">保存到我的方案</div><div class="v">存一份到本机的「我的方案」，带缩略图；下次从「我的方案」点「打开」即可继续改。数据存在浏览器里，换电脑或清缓存会丢。</div></div>
+    <div class="row"><div class="k">打印方案书</div><div class="v">现攒一份 4 页 A4（封面 / 三维图 / 平面图 + 清单 / 风格 + 说明），每页 210×297mm、带页眉页脚与页码，导航和按钮都不进纸。打印对话框里选「另存为 PDF」，文字可以选中。</div></div>
+    <div class="row"><div class="k">下载方案 PDF</div><div class="v">一键直出，不弹打印框：同样 4 页，按 A4 / 150dpi 重画后拼成 PDF，文件名是「房间名-风格-方案书.pdf」。代价是字是图像、不能选中。</div></div>
+  </div>
+
+  <figure class="fig-center">
+    <div class="shot"><img src="assets/manual/m09-booklet.jpg" alt="方案书封面局部：空间布局方案书、房间名、风格、尺寸与四色色板"></div>
+    <figcaption><b>方案书封面（局部）</b>　顶部是「空间布局方案书」，下面是房间名与「风格 + 布局方案」，再往下是尺寸 / 面积 / 层高与四色色板；第二页起是三维图、平面图与清单、风格与说明。</figcaption>
+  </figure>
+
+  <h3>撤销与备份</h3>
+  <p>改错了不用重来，关掉了也能接着改：</p>
+
+  <div class="rows">
+    <div class="row"><div class="k">撤销 / 重做</div><div class="v">布局页在平面图上方的工具条里（文字按钮）；建房 / 方案页仍用导航右上角一对弯箭头。<kbd>Ctrl</kbd> + <kbd>Z</kbd> 撤销，<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>（或 <kbd>Ctrl</kbd> + <kbd>Y</kbd>）重做。加件、删件、拖动、旋转、换布局、清空、换风格、换地板墙面、改尺寸与门窗都算一步；拖动在松手时只记一步。最多回退 60 步，暂不跨刷新。</div></div>
+    <div class="row"><div class="k">导出当前</div><div class="v">把当前这间房导出成 <b>.json</b>（约 2 KB）：房间、门窗、家具、风格、地板墙面都在，不含缩略图。</div></div>
+    <div class="row"><div class="k">备份全部</div><div class="v">把「我的方案」整库打成一个 <b>.json</b>（含缩略图）。换电脑时先在旧电脑备份，再到新电脑导入。</div></div>
+    <div class="row"><div class="k">导入 / 拖入</div><div class="v">点「导入 .json」选文件，或直接把 <b>.json</b> 拖进窗口。导入会逐字段校验：越界尺寸、未知家具、未知风格会被修掉或跳过，并在提示条里说明。单项目导入还能用 <kbd>Ctrl</kbd> + <kbd>Z</kbd> 撤回。</div></div>
+    <div class="row"><div class="k">删除存档</div><div class="v">第一下变「确认删除」，2.6 秒内再点一次才真删；误点不会丢档。</div></div>
+  </div>
+
+  <figure class="fig-center" style="max-width:980px">
+    <div class="shot"><img src="assets/manual/m10-projects.jpg" alt="我的方案页：顶部导入 .json / 导出当前 / 备份全部，卡片下面是打开、导出、删除"></div>
+    <figcaption><b>我的方案</b>　左上角「返回方案」回到进入前那一页，不刷新也不重置；顶部三个按钮是「导入 .json / 导出当前 / 备份全部」；每张卡片下面还有「打开 / 导出 / 删除」，删除是两步确认。</figcaption>
+  </figure>
+</div></section>
+
+<!-- ===== 08 ===== -->
+<section id="s08"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">08</span><h2>手机端</h2><em>On the phone</em></div>
+
+  <figure>
+    <div class="shot" style="max-width:960px;margin:0 auto"><img src="assets/manual/m08-mobile.jpg" alt="手机布局页两态：左为关闭态，从上到下是外观摘要条、空间预览、添加家具、平面图；右为打开态，底部抽屉里有风格、材质、配色三个页签"></div>
+    <figcaption><b>手机布局页：外观抽屉 → 空间预览 → 添加家具 → 平面图</b>　左：关闭态，外观摘要条变成浅蓝底 + 深色「调整」按钮，一眼看出可点；下面先给可拖动旋转的 3D 空间预览，换风格、换墙地后能当场看到；再下面是「添加家具」，标题行直接提示「点一下名称，就能加入房间」；最后才是平面图调整，换布局 / 生成方案两颗按钮并排等宽。右：点「调整」从屏幕底部升起抽屉，三个页签切换风格 / 材质 / 配色；8 张风格实景卡 4×2 一次看全，选完点「完成」收起，页面位置不动。</figcaption>
+  </figure>
+
+  <div class="rows" style="margin-top:6px">
+    <div class="row"><div class="k">布局页顺序</div><div class="v">从上到下固定四段：外观摘要条 → 空间预览（3D）→ 添加家具 → 平面图。先看换完风格 / 墙地的效果，再挑家具，最后进平面图微调；不再让平面图一上来占满首屏。</div></div>
+    <div class="row"><div class="k">添家具</div><div class="v">家具库上方加了一行「添加家具 · 点一下名称，就能加入房间」；21 件家具仍按床具 / 柜类 / 桌椅 / 沙发 / 其他分组，列表限高滚动，不把下面的平面图挤出屏幕。</div></div>
+    <div class="row"><div class="k">平面图与按钮</div><div class="v">编辑条仍是 2×2 按钮网格；换布局 / 生成方案改成并排等宽、同高 40px，浅色与深色只区分功能主次，不再一大一小。平面图下方紧接下一步，不另起一屏。</div></div>
+    <div class="row"><div class="k">外观抽屉</div><div class="v">风格 / 地板 / 墙面 / 家具配色不再竖着排在画布前，只留一条浅蓝提示条，写着当前风格与地面 · 墙面。点「调整」从屏幕底部升起抽屉，用「风格 / 材质 / 配色」三个页签换；点「完成」、遮罩或按 <kbd>Esc</kbd> 收起。</div></div>
+    <div class="row"><div class="k">旋转 / 删除 / 撤销</div><div class="v">没有键盘，<b>双击家具</b>就是旋转入口；删除用「批量删除」逐件点，删错能点「撤销」。空间预览本身也能左右拖动旋转，双击回正。</div></div>
+  </div>
+</div></section>
+
+<!-- ===== 09 ===== -->
+<section id="s09"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">09</span><h2>操作速查</h2><em>Cheat sheet</em></div>
+
+  <table class="kb">
+    <tr><th>操作</th><th>怎么做</th><th>在哪一页</th></tr>
+    <tr><td>放门 / 放窗</td><td>点「+ 加一扇门 / 窗」→ 选墙，或直接在墙上点位置</td><td>建房</td></tr>
+    <tr><td>换门窗所在的墙</td><td>点列表里的墙名（西墙 / 北墙…），四面轮换</td><td>建房</td></tr>
+    <tr><td>挪门窗</td><td>在俯视图里拖，带边界钳制、同墙防重叠</td><td>建房</td></tr>
+    <tr><td>退出放置模式</td><td><kbd>Esc</kbd></td><td>建房</td></tr>
+    <tr><td>添一件家具</td><td>点左侧家具库里的名字，自动找位</td><td>布局</td></tr>
+    <tr><td>挪家具</td><td>直接拖动；朝向不会自己变</td><td>布局</td></tr>
+    <tr><td>旋转 90°</td><td>双击家具，或选中后按 <kbd>R</kbd></td><td>布局</td></tr>
+    <tr><td>删除一件</td><td>选中后 <kbd>Delete</kbd> / <kbd>Backspace</kbd></td><td>布局</td></tr>
+    <tr><td>批量删除 + 撤销</td><td>点「批量删除」→ 逐件点 → 提示条里点「撤销」</td><td>布局</td></tr>
+    <tr><td>全局撤销 / 重做</td><td>布局页在平面图上方；建房 / 方案页在导航右上角；也可用 <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>；最多 60 步</td><td>建房 / 布局 / 方案</td></tr>
+    <tr><td>导出当前方案</td><td>「我的方案」顶部「导出当前」→ 得到一个项目 <b>.json</b></td><td>我的方案</td></tr>
+    <tr><td>备份全部 / 导入</td><td>顶部「备份全部」整库打包；「导入 .json」或把文件拖进窗口还原</td><td>我的方案</td></tr>
+    <tr><td>删除存档</td><td>点一次「删除」变「确认删除」，再点一次才真删</td><td>我的方案</td></tr>
+    <tr><td>换一套预设布局</td><td>平面图下方的「换一套布局」</td><td>布局</td></tr>
+    <tr><td>换地板 / 墙面</td><td>桌面点顶部两排材质胶囊；手机点外观摘要条 →「材质」页签，带缩略贴图的 2 列网格</td><td>布局</td></tr>
+    <tr><td>换风格</td><td>桌面在标题右侧的 8 张实景缩略卡；手机点外观摘要条 →「风格」页签的 4×2 宫格（方案页已定稿，不再提供切换）</td><td>布局</td></tr>
+    <tr><td>转右侧小 3D</td><td>按住小 3D 左右拖动；双击回到正面</td><td>布局</td></tr>
+    <tr><td>调木色 / 布色</td><td>桌面在标题下方「家具配色」两排档位；手机点外观摘要条 →「配色」页签，木色 / 布色各 3 档</td><td>布局</td></tr>
+    <tr><td>切视图</td><td>右上角「体块图 / 实景图 / 360° 模型图」</td><td>方案</td></tr>
+    <tr><td>转 360°</td><td>拖底部滑条、点左右 15°、或直接拖画面；双击画面回到 35°</td><td>方案</td></tr>
+    <tr><td>导出</td><td>「打印方案书」或「下载方案 PDF」</td><td>方案</td></tr>
+    <tr><td>接着做下一间</td><td>方案页最下方「＋ 设计下一间（房型）」；未保存会先问要不要存</td><td>方案</td></tr>
+    <tr><td>回到刚才那一页</td><td>进「我的方案」后点左上角「返回建房 / 返回布局 / 返回方案」，不刷新</td><td>我的方案</td></tr>
+    <tr><td>下次接着改</td><td>「保存到我的方案」→ 之后从「我的方案」点「打开」</td><td>方案 / 我的方案</td></tr>
+  </table>
+</div></section>
+
+<!-- ===== 10 ===== -->
+<section id="s10"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">10</span><h2>边界与说明</h2><em>Limits</em></div>
+
+  <div class="limits">
+    <div class="limit"><b>不是照片级效果图</b><span>三维是等轴测体块图，用来读尺寸、比例、遮挡与动线；不做真实透视渲染、不做 VR / AR、不出 CAD 施工图。</span></div>
+    <div class="limit"><b>实景图是概念图</b><span>80 张都是按房型与风格生成的参考图，尺寸固定为示例房型，标注了「不是本方案的精确还原」。</span></div>
+    <div class="limit"><b>只开放沿墙宽度档位</b><span>21 件家具的深度与高度仍是标准值，宽度只按产品档位换；餐边柜、梳妆台、餐椅、办公座椅、梳妆凳、绿植、地毯暂不开放。自由拖边缩放、任意长宽高自定义都还没做。</span></div>
+    <div class="limit"><b>数据存在本机</b><span>「我的方案」用浏览器本地存储（localStorage），换电脑、换浏览器或清缓存都会丢；重要方案请用「备份全部」导出 .json，或另存 PDF。</span></div>
+    <div class="limit"><b>撤销只管当前这版</b><span>最多回退 60 步；刷新页面、从「我的方案」打开存档后历史清空。撤销不会改已保存的存档，存档要改就重新保存。</span></div>
+    <div class="limit"><b>.json 是明文文件</b><span>导出的是房间 / 门窗 / 家具 / 风格 / 材质的文本，不含图片；可以手改，但导入会逐字段校验，越界数据会被推回房内或跳过。</span></div>
+    <div class="limit"><b>方案不会自动保存</b><span>点「保存到我的方案」才入库；只是生成、或改完没存，切到下一间时会先提醒。一间房存一份，不会自动合并。</span></div>
+    <div class="limit"><b>预算只是区间</b><span>按面积与风格系数估算，只用来判断量级：不是报价，也不含具体品牌型号。</span></div>
+    <div class="limit"><b>材质是程序化示意</b><span>54 种材质是代码画的贴图，用来比色调与纹理取向，不等于某个具体品牌的型号。</span></div>
+    <div class="limit"><b>配色档位是全局的</b><span>木色 / 布色按整个方案统一调，不是单件家具自定义取色；预生成的实景图也不随档位变化，只影响平面图、体块图、方案书与 PDF。</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <span><b>方寸 RoomPlan</b> · 功能说明册 v2.2</span>
+    <span>2026-12-11 · 对应线上版本 release 7717718666472688884</span>
+  </div>
+</div></footer>
+
+</body>
+</html>
+
