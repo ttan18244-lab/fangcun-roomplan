@@ -3,7 +3,13 @@
   "updated": "2026-12-11",
   "schema_version": 2,
   "source": "优化日志.md 时间线 13-65（65 次发布，2026-12-06~12-11）反推；release id 为证据锚点。2026-12-11 取回本地原始源码与素材后重建，旧版基于线上快照的推断已作废",
-  "states": ["pending", "in_progress", "review", "done", "blocked"],
+  "states": [
+    "pending",
+    "in_progress",
+    "review",
+    "done",
+    "blocked"
+  ],
   "state_rule": "pending → in_progress → review → done；卡住则置 blocked 并写 blocked_by；不许跳级，done 必须有 evidence",
   "fields": {
     "id": "任务号 T01 递增，永不复用",
@@ -38,7 +44,9 @@
       "title": "搭建单文件自包含 HTML 骨架与四页路由",
       "phase": "setup",
       "owner": "待确认",
-      "depends_on": ["T01"],
+      "depends_on": [
+        "T01"
+      ],
       "blocked_by": "",
       "deliverable": "index.html，hash 路由四页面",
       "acceptance": [
@@ -53,7 +61,9 @@
       "title": "实现建房页：填尺寸 + 拖门窗",
       "phase": "vertical-slice",
       "owner": "待确认",
-      "depends_on": ["T02"],
+      "depends_on": [
+        "T02"
+      ],
       "blocked_by": "",
       "deliverable": "index.html 建房页",
       "acceptance": [
@@ -69,7 +79,9 @@
       "title": "实现等轴测渲染内核与家具拼装体系",
       "phase": "vertical-slice",
       "owner": "待确认",
-      "depends_on": ["T02"],
+      "depends_on": [
+        "T02"
+      ],
       "blocked_by": "",
       "deliverable": "isoFurn / mkUV / bUV / faceRect / faceLine",
       "acceptance": [
@@ -85,7 +97,9 @@
       "title": "实现家具库 20 件与分类清单",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T04"],
+      "depends_on": [
+        "T04"
+      ],
       "blocked_by": "",
       "deliverable": "家具库 + 方案书清单分组",
       "acceptance": [
@@ -100,7 +114,10 @@
       "title": "实现拖拽、旋转、删除与批量操作",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T03", "T04"],
+      "depends_on": [
+        "T03",
+        "T04"
+      ],
       "blocked_by": "",
       "deliverable": "布局页交互",
       "acceptance": [
@@ -116,7 +133,9 @@
       "title": "实现实时校验与加件失败提示",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T05"],
+      "depends_on": [
+        "T05"
+      ],
       "blocked_by": "",
       "deliverable": "越界/重叠校验 + 失败提示条",
       "acceptance": [
@@ -132,7 +151,9 @@
       "title": "定稿深度排序四道闸",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T04"],
+      "depends_on": [
+        "T04"
+      ],
       "blocked_by": "",
       "deliverable": "排序器算法（屏幕包围框 → 高度 → x/y 分离 → Kahn）",
       "acceptance": [
@@ -149,7 +170,9 @@
       "title": "按参考图重搭家具细节",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T04"],
+      "depends_on": [
+        "T04"
+      ],
       "blocked_by": "",
       "deliverable": "椅子/桌子/床头柜/书柜/餐边柜/办公桌/衣柜几何",
       "acceptance": [
@@ -166,7 +189,9 @@
       "title": "修复小盆栽层次与台面器物位置",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T09"],
+      "depends_on": [
+        "T09"
+      ],
       "blocked_by": "",
       "deliverable": "POST 队列锁定盆身→盆沿→土→叶球",
       "acceptance": [
@@ -182,7 +207,10 @@
       "title": "实现四页预设布局库与换布局",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T05", "T07"],
+      "depends_on": [
+        "T05",
+        "T07"
+      ],
       "blocked_by": "",
       "deliverable": "按空间类型的预设布局 + 「换一套布局」入口",
       "acceptance": [
@@ -198,7 +226,10 @@
       "title": "实现方案页：风格切换与双视图",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T04", "T05"],
+      "depends_on": [
+        "T04",
+        "T05"
+      ],
       "blocked_by": "",
       "deliverable": "8 风格 × 体块图/插画图视图",
       "acceptance": [
@@ -214,7 +245,9 @@
       "title": "实现 4 页 A4 方案书与打印/下载 PDF",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T12"],
+      "depends_on": [
+        "T12"
+      ],
       "blocked_by": "",
       "deliverable": "方案书版面 + 打印按钮 + 下载方案PDF 按钮",
       "acceptance": [
@@ -231,7 +264,9 @@
       "title": "实现保存到我的方案",
       "phase": "core",
       "owner": "待确认",
-      "depends_on": ["T02"],
+      "depends_on": [
+        "T02"
+      ],
       "blocked_by": "",
       "deliverable": "我的方案页",
       "acceptance": [
@@ -246,7 +281,9 @@
       "title": "统一页面切换与家具出现动效",
       "phase": "boundary",
       "owner": "待确认",
-      "depends_on": ["T02"],
+      "depends_on": [
+        "T02"
+      ],
       "blocked_by": "",
       "deliverable": "缓动动效",
       "acceptance": [
@@ -261,7 +298,11 @@
       "title": "建立 120 次批量回归与四朝向自查口径",
       "phase": "integration",
       "owner": "待确认",
-      "depends_on": ["T08", "T10", "T11"],
+      "depends_on": [
+        "T08",
+        "T10",
+        "T11"
+      ],
       "blocked_by": "",
       "deliverable": "自查清单 + 批量回归流程",
       "acceptance": [
@@ -277,7 +318,9 @@
       "title": "发布上线并记录 release id",
       "phase": "integration",
       "owner": "待确认",
-      "depends_on": ["T16"],
+      "depends_on": [
+        "T16"
+      ],
       "blocked_by": "",
       "deliverable": "线上地址 + 优化日志时间线",
       "acceptance": [
@@ -293,7 +336,9 @@
       "title": "建 GitHub 仓库并归档全套资料",
       "phase": "integration",
       "owner": "待确认",
-      "depends_on": ["T17"],
+      "depends_on": [
+        "T17"
+      ],
       "blocked_by": "",
       "deliverable": "GitHub 仓库（源码 + 配置 + 开发文档 + 素材）",
       "acceptance": [
@@ -304,15 +349,17 @@
         "项目说明.md 与 docs/ 协作文档全套已提交",
         ".gitignore 已提交，生成产物与 .env 未入库"
       ],
-      "evidence": "https://github.com/ttan18244-lab/fangcun-roomplan；2026-12-11 用本地原始文件替换线上快照",
-      "status": "review"
+      "evidence": "https://github.com/ttan18244-lab/fangcun-roomplan（2026-12-11 核验：源码/文档/素材全套在远端，提交 0fa94db）",
+      "status": "done"
     },
     {
       "id": "T19",
       "title": "补齐组员个人独立设计报告",
       "phase": "integration",
       "owner": "待确认",
-      "depends_on": ["T18"],
+      "depends_on": [
+        "T18"
+      ],
       "blocked_by": "等待每位组员提供个人分工、难点与心得",
       "deliverable": "每人一份个人报告",
       "acceptance": [
@@ -328,7 +375,9 @@
       "title": "准备第四周现场演示答辩材料",
       "phase": "integration",
       "owner": "待确认",
-      "depends_on": ["T17"],
+      "depends_on": [
+        "T17"
+      ],
       "blocked_by": "",
       "deliverable": "PPT + 演示脚本 + 架构图",
       "acceptance": [
