@@ -1,0 +1,15 @@
+{
+  "name": "fangcun-roomplan",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node release.cjs",
+    "test": "node check-kids.cjs && node check-layout.cjs && node check-atelier.cjs",
+    "verify": "node release.cjs --check"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "fflate": "^0.8.2",
+    "three": "^0.180.0"
+  }
+}

@@ -1,8 +1,8 @@
 {
   "project": "方寸 RoomPlan",
-  "updated": "2026-12-11",
+  "updated": "2026-12-19",
   "schema_version": 2,
-  "source": "优化日志.md 时间线 13-65（65 次发布，2026-12-06~12-11）反推；release id 为证据锚点。2026-12-11 取回本地原始源码与素材后重建，旧版基于线上快照的推断已作废",
+  "source": "T01 至 T18 保留原始归档记录。当前家具工作室以根目录项目说明、设计说明及验收记录为准。",
   "states": [
     "pending",
     "in_progress",
@@ -356,37 +356,55 @@
       "id": "T19",
       "title": "补齐组员个人独立设计报告",
       "phase": "integration",
-      "owner": "待确认",
+      "owner": "P0",
       "depends_on": [
         "T18"
       ],
-      "blocked_by": "等待每位组员提供个人分工、难点与心得",
+      "blocked_by": "",
       "deliverable": "每人一份个人报告",
       "acceptance": [
         "每份含全局维度（背景/理论依据/系统架构/整体思路/成果）",
         "每份含个人维度（本人模块/技术实现/难点/优化方案/心得）",
         "团队成果与个人工作清晰区分"
       ],
-      "evidence": "",
-      "status": "blocked"
+      "evidence": "团队分工已确认，组长个人报告已整理。其余成员分别完成，本仓库不公开个人报告。",
+      "status": "in_progress"
     },
     {
       "id": "T20",
       "title": "准备第四周现场演示答辩材料",
       "phase": "integration",
-      "owner": "待确认",
+      "owner": "P0",
       "depends_on": [
         "T17"
       ],
       "blocked_by": "",
-      "deliverable": "PPT + 演示脚本 + 架构图",
+      "deliverable": "12 页答辩幻灯片，含演示短片和讲解备注",
       "acceptance": [
-        "完整展示系统架构、开发流程、核心功能、创新亮点",
-        "突出排序四道闸、120 次回归、单文件零依赖",
-        "把实时校验对应到课程理论的可校验、机理约束、人在回路"
+        "展示四人分工、系统架构与多人多智能体协作",
+        "演示自动摆放、收纳、漫游和机位修正过程",
+        "第 2 页内嵌 30 秒视频"
       ],
-      "evidence": "",
-      "status": "pending"
+      "evidence": "课堂答辩材料独立交付。PowerPoint 识别 12 页，视频时长 30000 毫秒且无外链。",
+      "status": "done"
+    },
+    {
+      "id": "T21",
+      "title": "整合家具工作室与儿童房课程修订版",
+      "phase": "integration",
+      "owner": "P0",
+      "depends_on": [
+        "T18"
+      ],
+      "blocked_by": "",
+      "deliverable": "可复现源码、资源、网页与测试",
+      "acceptance": [
+        "npm test 检查布局与单件试放",
+        "npm run verify 确认网页可复现",
+        "复核浏览器中漫游、装配和模型导出"
+      ],
+      "evidence": "docs/evidence/验收记录.md",
+      "status": "done"
     }
   ]
 }

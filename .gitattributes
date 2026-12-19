@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.hdr binary
+*.pdf binary
+index.html -text

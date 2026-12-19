@@ -1,0 +1,37 @@
+const paths={
+  hand:'M7 12V5a1.6 1.6 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v8c0 8-9 9-12 5l-5-7a1.65 1.65 0 0 1 2-2l3 3',
+  check:'M9 12l2 2 4-5M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20',
+  swatch:'M4 3h6v15a3 3 0 1 1-6 0zM10 10l6-6 4 4-11 12M15 14h6v6H9M7 17v.3',
+  down:'M6 9l6 6 6-6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 8h8v8H8z',
+  undo:'M4 10l5-5M4 10l5 5M4 10h11a5 5 0 0 1 0 10h-3',redo:'M20 10l-5-5M20 10l-5 5M20 10H9a5 5 0 0 0 0 10h3',
+  more:'M5 12v.1M12 12v.1M19 12v.1',focus:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0-8',
+  rotate:'M19 10a7 7 0 0 0-13-3L4 10m0-6v6h6M7 14h12v7H7z',
+  trash:'M3 6h18m-15 0 1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7',
+  drawer:'M3 10h18v10H3zM3 10l3-6h12l3 6M10 14h4',
+  seat:'M6 11V4q0-1 1-1h10q1 0 1 1v7M5 12h14q2 0 2 2v1H3v-1q0-2 2-2zm1 3-1 6m13-6 1 6',
+  door:'M4 21h16M6 21V3h12v18M6 3l9 3v15M11.5 13h.5',
+  pencil:'M14 5l5 5M4 20l5-1L21 7l-5-5L4 14z',
+  sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+  dusk:'M3 17h18M6 21h12m-11-8a5 5 0 1 1 10 0M12 3v2M4 7l1.3 1.3M20 7l-1.3 1.3M2 13h2m16 0h2',
+  moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11z',
+  plan:'M8 3H3v18h18V3H12M3 11h9v5m0 5v-1m0-9h4m5 0h-1',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  panel:'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 3v18',
+  sofa:'M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M4 19v2m16-2v2M2 12a2.5 2.5 0 0 1 5 0v2h10v-2a2.5 2.5 0 0 1 5 0v5c0 1.1-1 2-2 2H4a2 2 0 0 1-2-2z',
+  walk:'M16 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 12l2-4 5-1 4 5 4 1M12 7l-2 7 5 3 1 5M10 14l-2 4-4 3',
+  cube:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
+  layers:'M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+  reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+  expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+  back:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',
+  cam:'M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+  close:'M5 5l14 14M19 5 5 19',
+  book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+  save:'M3 3h14l4 4v14H3zM7 3v6h9V3m-9 18v-8h10v8',
+  folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 10h20',
+  file:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6',
+  export:'M12 15V3M7 8l5-5 5 5M3 14v6h18v-6'
+};
+export function icons(){document.querySelectorAll('[data-ico]').forEach(el=>{
+  el.insertAdjacentHTML('afterbegin','<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="'+paths[el.dataset.ico]+'"/></svg>')
+})}

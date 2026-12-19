@@ -1,0 +1,68 @@
+<section id="view-studio" class="view">
+  <aside id="studioAside">
+    <div class="scroller">
+      <div class="suite-name"><h1 id="suiteName"></h1><button data-route="build" title="编辑房间尺寸与门窗" aria-label="编辑房间" data-ico="pencil"></button></div>
+      <div id="suiteInfo"></div>
+      <div class="sunit">
+        <div class="shead">空间风格<span id="sStyleName"></span></div>
+        <div id="sStyles"></div>
+      </div>
+      <div class="sunit">
+        <div class="shead">光照</div>
+        <div id="periods" class="split3">
+          <button data-time="0" data-ico="sun" class="lit">日光</button>
+          <button data-time="1" data-ico="dusk">黄昏</button>
+          <button data-time="2" data-ico="moon">夜晚</button>
+        </div>
+      </div>
+      <div class="sunit decor">
+        <div class="shead">材质与配色</div>
+        <div id="tones"></div><div id="surfaces"></div>
+      </div>
+    </div>
+    <div class="sfoot"><button data-route="layout" data-ico="grid">调整家具布局<span>↗</span></button></div>
+  </aside>
+  <div id="stage">
+    <canvas id="room3d" aria-label="可交互的房间三维视图" tabindex="0"></canvas>
+    <img id="still" alt="儿童房 · 由本方案三维模型渲染" draggable="false" hidden>
+    <div id="status3d" role="status">正在构建房间…</div>
+    <div class="tools top-left">
+      <button id="sPanel" data-ico="panel" aria-label="显示或隐藏外观设置" title="外观设置"></button>
+    </div>
+    <div class="tools views">
+      <button data-view3="inside" data-ico="sofa" class="lit">室内</button>
+      <button data-view3="orbit" data-ico="cube">鸟瞰</button>
+      <button data-view3="walk" data-ico="walk">漫游</button>
+    </div>
+    <div class="tools top-right">
+      <button data-ico="reset" id="sReset" title="重置机位" aria-label="重置机位"></button>
+      <button data-ico="expand" id="sFull" title="全屏浏览" aria-label="全屏浏览"></button>
+    </div>
+    <button id="sMap" title="定位到房间内 · 点击小地图移动" aria-label="漫游小地图"><canvas id="miniMap"></canvas><canvas id="miniPin"></canvas></button>
+    <div class="tools camset">
+      <button id="sPrev" aria-label="上一个机位" data-ico="back"></button>
+      <span data-ico="cam" id="shot"><span id="sCamera">机位 01</span></span>
+      <button id="sNext" aria-label="下一个机位" data-ico="next"></button>
+    </div>
+    <div class="tools help3d" id="help3d"></div>
+    <div class="tools" id="testSpace" hidden role="group" aria-label="试用家具和房门">
+      <button type="button" data-motion="drawers" data-ico="drawer" title="试拉床下抽屉 40 厘米"><span>拉开抽屉</span></button>
+      <button type="button" data-motion="chairs" data-ico="seat" title="试拉学习椅 40 厘米"><span>拉出椅子</span></button>
+      <button type="button" data-motion="doors" data-ico="door" title="试开房门 90 度"><span>试开房门</span></button>
+    </div>
+    <div id="sJoy" aria-label="拖动摇杆行走"><div></div></div>
+    <div class="liveMark" id="sMark"></div>
+    <button class="tools" id="sPhoto" data-ico="cam">出图</button>
+  </div>
+</section>
+<dialog id="stExport">
+  <div class="shead">导出作品<button id="sClose" aria-label="关闭导出" data-ico="close"></button></div>
+  <p id="exportSub"></p>
+  <button data-ex="photo" data-ico="cam"><span>4K 实时效果图<small>当前机位 · PNG · 3840 × 2160</small></span>↗</button>
+  <button data-ex="cycles" data-ico="sun"><span>光追渲染包 · ZIP<small>室内日光 · 需 Windows 与 Blender 5.x</small></span>↗</button>
+  <button data-ex="glb" data-ico="cube"><span>三维模型 · GLB<small>带材质和贴图 · 可导入 Blender</small></span>↗</button>
+  <button data-ex="obj" data-ico="layers"><span>通用模型 · OBJ<small>ZIP 内含模型、MTL 和纹理</small></span>↗</button>
+  <button data-ex="json" data-ico="file"><span>可编辑方案 · JSON<small>可在「我的方案」中重新导入</small></span>↗</button>
+  <button data-ex="pdf" data-ico="book"><span>方案书 · PDF<small>平面图、尺寸、家具清单与预算</small></span>↗</button>
+  <div id="exState" role="status"></div>
+</dialog>

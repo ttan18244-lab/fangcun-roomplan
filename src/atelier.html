@@ -1,0 +1,72 @@
+<section class="view" id="view-layout" data-space="3d">
+  <!--sheet-->
+  <div class="look-backdrop" id="lookBackdrop" aria-hidden="true"></div>
+  <div id="workbench">
+    <div class="room-title">
+      <h1 id="aName"></h1><span id="aSize"></span>
+      <button type="button" id="lookBar" aria-controls="lookWrap" aria-expanded="false" data-ico="swatch"><span id="lookBarStyle"></span><span id="lookBarMeta" hidden></span><i data-ico="down"></i></button>
+    </div>
+    <div class="a-tools a-switch">
+      <button id="see3d" class="a-on" data-ico="cube" aria-pressed="true">3D 模型</button>
+      <button id="seeFlat" data-ico="plan" aria-pressed="false">平面图</button>
+    </div>
+    <div id="aScene">
+      <canvas id="atelierCanvas" tabindex="0" aria-label="可旋转、缩放和平移的三维房间"></canvas>
+      <canvas hidden id="prevCanvas" aria-label="简化空间模型"></canvas>
+      <div id="aLoading" role="status">正在搭建房间…</div>
+      <div id="aPop" hidden aria-hidden="true"></div>
+    </div>
+    <div id="aPlan" class="canvas-box" hidden><canvas id="editCanvas"></canvas><div class="furn-edit" id="furnEdit" hidden></div></div>
+    <div class="a-tools a-actions">
+      <button id="editUndo" data-ico="undo" disabled title="撤销 Ctrl+Z" aria-label="撤销布局修改"></button>
+      <button id="editRedo" data-ico="redo" disabled title="重做 Ctrl+Shift+Z" aria-label="重做布局修改"></button>
+      <button id="aMore" data-ico="more" title="更多布局操作" aria-label="更多布局操作" aria-expanded="false"></button>
+    </div>
+    <div class="a-float" id="aMoreMenu" hidden>
+      <button id="relayout" data-ico="reset">换一套布局</button>
+      <button id="delMode" aria-pressed="false">批量删除</button>
+      <button id="clearAll">清空家具</button>
+      <button id="toPlan">查看方案书</button>
+    </div>
+    <div id="aControl" class="a-tools">
+      <button id="aPan" aria-label="平移模型" aria-pressed="false" title="平移 · 也可右键拖动" data-ico="hand"></button>
+      <b></b><button id="aLess" title="缩小" aria-label="缩小模型" data-ico="minus"></button>
+      <button id="aScale" title="还原视角" aria-label="还原视角">100%</button>
+      <button id="aPlus" title="放大" aria-label="放大模型" data-ico="plus"></button><b></b>
+      <button id="aFit" data-ico="fit" title="全景复位" aria-label="全景复位"></button>
+    </div>
+    <div class="a-tools a-expand"><button id="aFull" aria-label="全屏预览" title="全屏预览" data-ico="expand"></button></div>
+    <p id="aHint"></p><span hidden id="editHint"></span><span class="del-strip" id="delStrip">批量删除中，点选家具即可移除</span>
+    <div class="a-tools" id="aSelection" hidden>
+      <span id="aPiece"></span>
+      <button id="aFocus" data-ico="focus" title="聚焦细节" aria-label="聚焦细节"></button>
+      <button id="aEdit" data-ico="plan" title="在平面图中调整尺寸和位置" aria-label="在平面图中调整尺寸和位置"></button>
+      <button id="aRotate" data-ico="rotate" title="旋转 90°" aria-label="旋转家具"></button>
+      <button id="aDelete" data-ico="trash" title="移除家具" aria-label="移除家具"></button>
+      <button id="aClear" data-ico="close" title="取消选择" aria-label="取消选择"></button>
+    </div>
+    <div id="aFilm" hidden><span>方寸</span>一室成家</div>
+    <div id="aMessage" role="status" aria-live="polite"></div>
+  </div>
+  <aside id="aShelf">
+    <div class="shelfTitle">
+      <div><button id="woodMark" type="button" title="轻敲这把小椅子" aria-label="轻敲小木椅">
+        <svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <path d="M8 17v9l-2 10M28 20v6l2 10M15 21l1 11M34 17v14" stroke="#88532d" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M5 21l10-5 20 3-9 6z" fill="#edab57"/><path d="M5 21v3l21 4v-3z" fill="#b96833"/><path d="M26 25l9-6v3l-9 6z" fill="#95542d"/>
+          <path d="M15 17V7l19 3v10" stroke="#a15c32" stroke-width="2.5"/>
+          <path d="M13 7q0-4 5-3l15 2q4 1 3 5l-1 4-22-3z" fill="#d48941"/>
+          <path class="a-star" d="M7 3q1 5 5 6-4 0-5 6-1-6-5-6 4-1 5-6M36 24q0 4 4 5-4 0-4 5-1-5-5-5 4-1 5-5" fill="#e8a22f"/>
+        </svg>
+      </button><h2>家具库</h2></div>
+      <button id="aChecks" aria-label="查看空间校验" data-ico="check"><span></span></button>
+    </div>
+    <div id="aTypes" role="group" aria-label="家具分类"></div>
+    <div id="libBox"></div>
+    <div id="aPager"><span id="aPrompt">点击卡片，自动摆入房间</span><div><button id="aBack" data-ico="back" aria-label="上一页家具"></button><span id="aPage"></span><button id="aNext" data-ico="next" aria-label="下一页家具"></button></div></div>
+    <div id="aFoot"><span id="aCount"></span><button class="btn btn-primary" data-route="studio" data-ico="walk">进入三维空间<span data-ico="next"></span></button></div>
+  </aside>
+  <dialog id="aCheckDialog"><header><h2>空间校验</h2><button id="aChecksClose" data-ico="close" aria-label="关闭空间校验"></button></header>
+    <div id="stats" class="stats"></div><div class="checks"><div id="checkList"></div><div id="tipBox"></div></div>
+  </dialog>
+</section>

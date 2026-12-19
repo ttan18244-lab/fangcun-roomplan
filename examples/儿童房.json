@@ -1,0 +1,74 @@
+{
+  "kind": "roomplan.project",
+  "v": 1,
+  "exportedAt": "2026-12-17T16:04:12.960Z",
+  "room": {
+    "name": "儿童房",
+    "type": "kids",
+    "w": 2.4,
+    "d": 2.5,
+    "h": 2.7
+  },
+  "openings": [
+    {
+      "id": "o1",
+      "type": "door",
+      "wall": "s",
+      "pos": 1.88,
+      "width": 0.8
+    },
+    {
+      "id": "o2",
+      "type": "window",
+      "wall": "n",
+      "pos": 1.7,
+      "width": 1.2
+    }
+  ],
+  "furniture": [
+    {
+      "id": "f9",
+      "key": "bedKids",
+      "x": 0.04,
+      "y": 0.04,
+      "rot": 0,
+      "wall": "n",
+      "faceLock": true,
+      "w": 0.9
+    },
+    {
+      "id": "f10",
+      "key": "childDesk",
+      "x": 1.35,
+      "y": 0.08,
+      "rot": 0,
+      "wall": "n",
+      "faceLock": true,
+      "w": 1
+    },
+    {
+      "id": "f11",
+      "key": "childSeat",
+      "x": 1.65,
+      "y": 0.65,
+      "rot": 180,
+      "wall": "s",
+      "faceLock": true
+    },
+    {
+      "id": "f12",
+      "key": "childTower",
+      "x": 0.04,
+      "y": 2.04,
+      "rot": 270,
+      "wall": "w",
+      "faceLock": true
+    }
+  ],
+  "style": "japan",
+  "floorMat": "oakNatural",
+  "wallMat": "paintSand",
+  "woodTone": 1,
+  "fabricTone": 1,
+  "variant": 0
+}
